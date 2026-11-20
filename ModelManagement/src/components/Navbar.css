@@ -1,0 +1,25 @@
+nav {
+  display: flex;          /* links side by side */
+  gap: 24px;              /* space between links */
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+nav a {
+  color: var(--text);
+  text-decoration: none;  /* no underline */
+}
+
+nav a:hover {
+  color: var(--text-h);
+}
+
+nav a.active {            /* NavLink adds this class to the current page */
+  color: var(--accent);
+  font-weight: 600;
+}
+
+nav a[href="/login"] {    /* push Logout to the right */
+  margin-left: auto;
+}
