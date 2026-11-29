@@ -4,7 +4,7 @@ export function LogoutButton() {
   const navigate = useNavigate();
 
   function handleLogout() {
-    localStorage.removeItem("role"); // forget who is logged in
+    localStorage.removeItem("token");
     navigate("/login");
   }
 
