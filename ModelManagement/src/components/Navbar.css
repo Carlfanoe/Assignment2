@@ -20,6 +20,6 @@ nav a.active {            /* NavLink adds this class to the current page */
   font-weight: 600;
 }
 
-nav a[href="/login"] {    /* push Logout to the right */
+nav .logout {            /* push Logout to the right */
   margin-left: auto;
 }

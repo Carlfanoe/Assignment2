@@ -2,12 +2,13 @@ import { Routes, Route } from 'react-router'
 import { ManagerLayout } from './components/ManagerLayout.jsx'
 import { ModelLayout } from './components/ModelLayout.jsx'
 import { Login } from './pages/Login.jsx'
+import { Navigate } from 'react-router';
 
 function App() {
   return (
     <Routes>
+      <Route path="/" element={<Navigate to="/login" replace />} />
       <Route path="/login" element={<Login />} />
-
       <Route path="/manager" element={<ManagerLayout />}>
         <Route path="jobs" element={<p>All jobs</p>} />
         <Route path="jobs/new" element={<p>Create new job</p>} />
