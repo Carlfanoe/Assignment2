@@ -1,0 +1,103 @@
+.job-page {
+  padding: 0 24px 32px;
+  text-align: left;            /* #root centers everything – tables read better left-aligned */
+}
+
+.job-page h1 {
+  margin-bottom: 16px;
+}
+
+/* Heading left, "+ Create new job" right */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  margin: 32px 0 0;
+}
+
+.page-header .create-link {
+  margin: 32px 0 0;
+}
+
+/* "+ Create new job" as a button */
+.create-link {
+  display: inline-block;
+  margin-bottom: 24px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.create-link:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.job-table {
+  width: 100%;
+  border-collapse: collapse;   /* single lines between cells */
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  font-size: 16px;
+}
+
+.job-table th,
+.job-table td {
+  padding: 12px 16px;          /* the extra space */
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.job-table th {
+  background: var(--code-bg);
+  color: var(--text-h);
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.job-table tbody tr:nth-child(even) {
+  background: var(--social-bg);   /* zebra stripes */
+}
+
+.job-table tbody tr:hover {
+  background: var(--accent-bg);
+}
+
+.job-table td:first-child {
+  color: var(--text-h);
+  font-weight: 600;             /* customer name stands out */
+}
+
+/* Time on its own line under the date */
+.job-time {
+  display: block;
+  font-size: 14px;
+  color: var(--accent);
+}
+
+/* Models / Expenses links */
+.job-actions {
+  white-space: nowrap;
+}
+
+.job-actions a {
+  margin-right: 12px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.job-actions a:hover {
+  text-decoration: underline;
+}
