@@ -3,6 +3,8 @@ import { ManagerLayout } from './components/ManagerLayout.jsx'
 import { ModelLayout } from './components/ModelLayout.jsx'
 import { Login } from './pages/Login.jsx'
 import { Navigate } from 'react-router';
+import { CreateManager } from './pages/CreateManager.jsx'
+import { CreateModel } from './pages/CreateModel.jsx'
 
 function App() {
   return (
@@ -14,8 +16,8 @@ function App() {
         <Route path="jobs/new" element={<p>Create new job</p>} />
         <Route path="jobs/:id/models" element={<p>Add / remove models on job</p>} />
         <Route path="jobs/:id/expenses" element={<p>Expenses for job</p>} />
-        <Route path="models/new" element={<p>Create new model</p>} />
-        <Route path="managers/new" element={<p>Create new manager</p>} />
+        <Route path="models/new" element={<CreateModel />} />
+        <Route path="managers/new" element={<CreateManager />} />
       </Route>
 
       <Route path="/model" element={<ModelLayout />}>
