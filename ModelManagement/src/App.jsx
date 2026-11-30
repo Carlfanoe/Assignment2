@@ -5,6 +5,7 @@ import { Login } from './pages/Login.jsx'
 import { Navigate } from 'react-router';
 import { CreateManager } from './pages/CreateManager.jsx'
 import { CreateModel } from './pages/CreateModel.jsx'
+import { MyJobs } from "./pages/MyJobs.jsx";
 
 function App() {
   return (
@@ -21,7 +22,7 @@ function App() {
       </Route>
 
       <Route path="/model" element={<ModelLayout />}>
-        <Route path="jobs" element={<p>My jobs</p>} />
+        <Route path="jobs" element={<MyJobs />} />
         <Route path="jobs/:id/expenses/new" element={<p>Add expense to job</p>} />
       </Route>
 
