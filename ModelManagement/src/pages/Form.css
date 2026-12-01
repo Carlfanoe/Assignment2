@@ -1,0 +1,19 @@
+.form-page form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 400px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.form-page label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.form-page button {
+    margin-top: 8px;
+    padding: 8px;
+}

@@ -14,8 +14,9 @@ export async function apiFetch(path, options = {}) {
   const response = await fetch(BASE_URL + path, { ...options, headers });
 
   // 3. Error check
-  if (!response.ok) {
-    throw new Error(response.status + " " + response.statusText);
+    if (!response.ok) {
+    const errorText = await response.text();
+    throw new Error(response.status + " " + response.statusText + " " + errorText);
   }
 
   // 4. Read the answer: JSON if possible, otherwise plain text
