@@ -1,5 +1,6 @@
 import { apiFetch } from "../api/client.js";
 import { useState } from "react";
+import "./Form.css";
 
 const emptyForm = {
     firstName: "", lastName: "", email: "", password: "", phoneNo: "",
@@ -51,7 +52,7 @@ export function CreateModel() {
     }
 
     return (
-        <main>
+        <main className="form-page">
             <h1>Create Model</h1>
             <form onSubmit={handleSubmit}>
                 {field("First Name", "firstName")}

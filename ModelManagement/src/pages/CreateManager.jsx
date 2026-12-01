@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { apiFetch } from "../api/client.js";
+import "./Form.css";
 
 export function CreateManager() {
     const [firstName, setFirstName] = useState("");
@@ -34,7 +35,7 @@ export function CreateManager() {
     }
 
     return (
-        <main>
+        <main className="form-page">
             <h1>Create Manager</h1>
 
             <form onSubmit={handleSubmit}>

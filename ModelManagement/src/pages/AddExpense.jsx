@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useParams, useNavigate } from "react-router";
 import { jwtDecode } from "jwt-decode";
 import { apiFetch } from "../api/client.js";
+import "./Form.css";
 
 // Henter modelId fra login-token'en
 function getModelId() {
@@ -45,7 +46,7 @@ export function AddExpense() {
     }
 
     return (
-        <main>
+        <main className="form-page">
             <h1>Tilføj udgift til job {id}</h1>
             <form onSubmit={handleSubmit}>
                 <div>
