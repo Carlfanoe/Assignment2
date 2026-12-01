@@ -1,189 +1,80 @@
 import { apiFetch } from "../api/client.js";
 import { useState } from "react";
 
+const emptyForm = {
+    firstName: "", lastName: "", email: "", password: "", phoneNo: "",
+    addressLine1: "", addressLine2: "", zip: "", city: "", country: "",
+    nationality: "", birthDate: "", height: "", shoeSize: "",
+    hairColor: "", eyeColor: "", comments: "",
+};
+
 export function CreateModel() {
-    const [firstName, setFirstName] = useState("");
-    const [lastName, setLastName] = useState("");
-    const [email, setEmail] = useState("");
+    const [form, setForm] = useState(emptyForm);
+    const [message, setMessage] = useState("");
+    const [error, setError] = useState("");
 
-    const [password, setPassword] = useState("");
-    const [phoneNo, setPhoneNo] = useState("");
-    const [city, setCity] = useState("");
-    const [country, setCountry] = useState("");
-    const [zip, setZip] = useState("");
-    const [nationality, setNationality] = useState("");
-    const [birthDate, setBirthDate] = useState("");
-    const [height, setHeight] = useState("");
-    const [shoeSize, setShoeSize] = useState("");
-    const [hairColor, setHairColor] = useState("");
-    const [eyeColor, setEyeColor] = useState("");
-    const [comments, setComments] = useState("");
-
+    function update(field, value) {
+        setForm({ ...form, [field]: value });
+    }
 
     async function handleSubmit(event) {
         event.preventDefault();
+        setMessage("");
+        setError("");
 
         try {
-
             await apiFetch("/api/Models", {
                 method: "POST",
-                body: JSON.stringify({
-                    firstName,
-                    lastName,
-                    email,
-                    password,
-                    phoneNo,
-                    city,
-                    country,
-                    zip,
-                    nationality,
-                    birthDate,
-                    height,
-                    shoeSize,
-                    hairColor,
-                    eyeColor,
-                    comments
+                              body: JSON.stringify({
+                    ...form,
+                    birthDate: new Date(form.birthDate).toISOString(),
                 }),
             });
-
-            console.log("Model created");
-
+            setMessage(`Modellen ${form.firstName} ${form.lastName} er oprettet`);
+            setForm(emptyForm);
         } catch (err) {
-
+            setError("Kunne ikke oprette modellen: " + err.message);
         }
+    }
+
+    function field(label, name, type = "text") {
+        return (
+            <label>
+                {label}
+                <input
+                    type={type}
+                    value={form[name]}
+                    onChange={(e) => update(name, e.target.value)}
+                />
+            </label>
+        );
     }
 
     return (
         <main>
             <h1>Create Model</h1>
-
             <form onSubmit={handleSubmit}>
-                <label>
-                    First Name
-                    <input
-                        value={firstName}
-                        onChange={(e) => setFirstName(e.target.value)}
-                    />
-                </label>
-
-                <label>
-                    Last Name
-                    <input
-                        value={lastName}
-                        onChange={(e) => setLastName(e.target.value)}
-                    />
-                </label>
-
-                <label>
-                    Email
-                    <input
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                    />
-                </label>
-
-                <label>
-                    Password
-                    <input
-                        type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                    />
-                </label>
-
-                <label>
-                    Phone
-                    <input
-                        value={phoneNo}
-                        onChange={(e) => setPhoneNo(e.target.value)}
-                    />
-                </label>
-
-                <label>
-                    City
-                    <input
-                        value={city}
-                        onChange={(e) => setCity(e.target.value)}
-                    />
-                </label>
-
-                <label>
-                    Country
-                    <input
-                        value={country}
-                        onChange={(e) => setCountry(e.target.value)}
-                    />
-                </label>
-                <label>
-                    Zip
-                    <input
-                        value={zip}
-                        onChange={(e) => setZip(e.target.value)}
-                    />
-                </label>
-
-                <label>
-                    Nationality
-                    <input
-                        value={nationality}
-                        onChange={(e) => setNationality(e.target.value)}
-                    />
-                </label>
-
-                <label>
-                    Birth Date
-                    <input
-                        type="date"
-                        value={birthDate}
-                        onChange={(e) => setBirthDate(e.target.value)}
-                    />
-                </label>
-
-                <label>
-                    Height
-                    <input
-                        value={height}
-                        onChange={(e) => setHeight(e.target.value)}
-                    />
-                </label>
-
-                <label>
-                    Shoe Size
-                    <input
-                        value={shoeSize}
-                        onChange={(e) => setShoeSize(e.target.value)}
-                    />
-                </label>
-
-                <label>
-                    Hair Color
-                    <input
-                        value={hairColor}
-                        onChange={(e) => setHairColor(e.target.value)}
-                    />
-                </label>
-
-                <label>
-                    Eye Color
-                    <input
-                        value={eyeColor}
-                        onChange={(e) => setEyeColor(e.target.value)}
-                    />
-                </label>
-
-                <label>
-                    Comments
-                    <input
-                        value={comments}
-                        onChange={(e) => setComments(e.target.value)}
-                    />
-                </label>
-
-                <button type="submit">
-                    Create Model
-                </button>
+                {field("First Name", "firstName")}
+                {field("Last Name", "lastName")}
+                {field("Email", "email", "email")}
+                {field("Password", "password", "password")}
+                {field("Phone", "phoneNo")}
+                {field("Address", "addressLine1")}
+                {field("Address line 2", "addressLine2")}
+                {field("Zip", "zip")}
+                {field("City", "city")}
+                {field("Country", "country")}
+                {field("Nationality", "nationality")}
+                {field("Birth Date", "birthDate", "date")}
+                {field("Height", "height", "number")}
+                {field("Shoe Size", "shoeSize", "number")}
+                {field("Hair Color", "hairColor")}
+                {field("Eye Color", "eyeColor")}
+                {field("Comments", "comments")}
+                <button type="submit">Create Model</button>
             </form>
+            {message && <p style={{ color: "lightgreen" }}>{message}</p>}
+            {error && <p style={{ color: "red" }}>{error}</p>}
         </main>
     );
 }
